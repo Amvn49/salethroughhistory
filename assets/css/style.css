@@ -534,6 +534,36 @@ figure { margin: 0; }
   line-height: 1.8;
 }
 
+.corsair-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.corsair-timeline {
+  margin-block-start: clamp(44px, 7vw, 88px);
+}
+.corsair-figures {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-block-start: clamp(44px, 7vw, 88px);
+}
+.corsair-figures figure {
+  margin: 0;
+}
+.corsair-figures img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.corsair-figures figcaption {
+  margin-block-start: 12px;
+}
+.corsair-figures + .image-note {
+  margin-block-start: 20px;
+}
+
 /* ---------- Timeline ---------- */
 
 .timeline {
@@ -1833,6 +1863,7 @@ html[lang="ar"] .page-shortcuts a { letter-spacing: 0; text-transform: none; fon
   .practical-grid,
   .sea-images,
   .mini-grid,
+  .corsair-figures,
   .gallery-grid,
   .archive-grid,
   .explore-grid,

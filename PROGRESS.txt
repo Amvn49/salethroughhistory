@@ -218,6 +218,32 @@ STAGES
      - Published from the clean sale-deploy clone; radio100/ and raja-legacy/
        were not touched.
 
+ [x] 16. Focused Bouregreg corsairs section added to History (2026-11-29).
+      - Added a trilingual #corsairs section on history.html between #history
+        and #encyclopedia: six short visual cards, a four-date timeline and four
+        credited historical/location images. It explains Morisco/Andalusian
+        origins, the c. 1627 self-governing corsair state, raiding and European
+        relations, disputed end dates and the shared Salé–Rabat legacy.
+      - Wording is cautious: c. 1627, not a modern democracy or "pirate utopia";
+        the end is given as 1641/1666/1668 depending on the source; Bab Lamrissa
+        is identified as older medieval heritage, not a republic building.
+      - Added a global EN/FR/AR "Corsairs" nav item to history.html#corsairs, a
+        History hero shortcut, a related link in the existing History card and
+        History search-index terms. Sources [96]-[103] cite The National Archives,
+        Maziane, AmlI, the Rabat heritage foundation and four Commons records.
+      - Downloaded four real Wikimedia derivatives: Reinier Nooms's c. 1660s
+        Rijksmuseum painting of Salé (1280x747, public domain), Richard Simson's
+        1637 chart of Sallee (652x549, public domain), Paul Queste's 1916
+        Salé–Rabat–Bouregreg panorama (800x448, CC BY-SA 4.0) and R Prazeres's
+        2014 Bab al-Mrisa photograph (1280x886, CC BY-SA 4.0). The painting and
+        map are labelled as historical images, not photographs.
+      - Static QA: 10/10 pages OK, 103/103 sources cited, 0 problems; 903
+        internal links with 0 problems; 34 decoded JPEGs with no duplicates.
+        Browser checks: EN/FR/AR copied correctly, 11 nav items fit desktop,
+        the 390px menu opens with no body overflow in LTR and RTL, all new
+        images decoded, 0 console errors and Lighthouse 1.00/1.00/1.00 on all
+        ten pages.
+
 NOTES / DECISIONS
 -----------------
 - Existing eight pages and all verified content must be preserved.
@@ -236,6 +262,11 @@ NOTES / DECISIONS
   report [94], checked 2026-11-29; early-2027 handover is a reported target, not
   an announced opening. The verified Commons image [95] shows only the temporary
   exhibition space on the Kénitra road.
+- The corsairs section uses "corsairs" and "privateering" rather than a romantic
+  "pirate republic" claim; "Republic of Bouregreg" is presented as a c. 1627
+  self-governing corsair state with disputed end dates, not a modern democracy.
+- The four corsair-section images are historical documents or later views of the
+  same places; none is presented as a photograph of the 17th-century republic.
 - Nothing unverified may be stated as fact; use "unavailable" labels.
 - Shared CSS/JS remain; no external map/search/backend dependencies added.
 - Work only inside the Salé project; do not touch radio100/ or raja-legacy/.

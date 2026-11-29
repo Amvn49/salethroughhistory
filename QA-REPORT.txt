@@ -21,13 +21,14 @@ Result: 10/10 pages OK, 0 total problems.
 - All referenced local assets exist.
 - Exactly one aria-current="page" per page and correct canonical URL.
 - WebPage JSON-LD present on every page.
-- Source list: 95 defined, 95 cited, 0 uncited, 0 undefined. Sources [74]-[80]
+- Source list: 103 defined, 103 cited, 0 uncited, 0 undefined. Sources [74]-[80]
   cover the ONCF/ALSA/tram official website/app records, [81]-[88] the eight
   earlier Commons photo records, [89]-[91] the official ONDA link, Ministry of
   Transport project page and AfDB PEMARS status record, [92]-[93] the two
-  recent airport Commons photos, [94] the dated Le360 Oulja report and [95]
-  the verified temporary-Oulja Commons photo. Source descriptions no longer
-  repeat transport prices or schedules.
+  recent airport Commons photos, [94] the dated Le360 Oulja report, [95] the
+  verified temporary-Oulja Commons photo, [96]-[99] the corsair history sources
+  and [100]-[103] the four corsair-section Commons records. Source descriptions
+  no longer repeat transport prices or schedules.
 - Sitemap: 10 URLs, all lastmod 2026-11-29. Search index: 10 entries; the Home
   entry includes Mohammed VI Tower, tower-gallery, airport and Oulja terms, the
   Culture entry includes Oulja/temporary-artisan terms, the Modern entry includes
@@ -330,3 +331,52 @@ AIRPORT PHOTOGRAPH REPLACEMENT — 2026-11-29
   1.00/1.00/1.00 on all ten pages.
 - Publication: committed and pushed from the clean sale-deploy clone to
   Amvn49/salethroughhistory main. radio100/ and raja-legacy/ were untouched.
+
+BOUREGREG CORSAIRS SECTION — 2026-11-29
+---------------------------------------
+- Added #corsairs to history.html between #history and #encyclopedia. Generated
+  History order is history,corsairs,encyclopedia,rabat. The canonical generator
+  was rerun for all ten pages; no page was hand-edited.
+- The section has six short cards, a four-entry timeline and four image figures.
+  It covers Morisco/Andalusian and Hornachero origins, the c. 1627 self-governing
+  state, privateering/raiding and captive-taking, relations with England, Spain
+  and the Dutch Republic, the disputed end (1641/1666/1668) and the shared
+  Salé–Rabat legacy. It explicitly says this was not a modern democracy and
+  Bab Lamrissa is older medieval heritage.
+- Global navigation now has 11 trilingual items including Corsairs ->
+  history.html#corsairs. History hero shortcuts are Corsairs, Timeline,
+  Monuments and Visitor Guide; the related link was added to the existing
+  History card and the History search entry gained EN/FR/AR corsair terms.
+- New sources [96]-[103]: The National Archives corsair-state article by Dr
+  Oliver Finnegan; Leïla Maziane's peer-reviewed Salé article (DOI); Hassan
+  AmlI's 1993 two-banks article; the Rabat heritage foundation's Salé medina
+  page; and four Wikimedia Commons file records with author, date and licence.
+- Verified images, all downloaded as real Commons derivatives/originals and
+  decoded at their declared size:
+  * corsairs-sale-1660s.jpg — Reinier Nooms, Rijksmuseum SK-A-1399, catalogue
+    1662–1668, public domain, 1280x747, SHA-256 49493666b44ad0c9...
+  * corsairs-sale-map-1637.jpg — Richard Simson, British Library copy, 1637,
+    public domain, 652x549, SHA-256 952b76ada21d53dd...
+  * corsairs-bouregreg-1916.jpg — Paul Queste, 20 April 1916, heritage archive,
+    CC BY-SA 4.0, 800x448, SHA-256 3a73b2a40c14cf22...
+  * corsairs-bab-lamrissa-2014.jpg — R Prazeres, 6 December 2014, CC BY-SA 4.0,
+    1280x886, SHA-256 c0d88f0d5ce1a07d...
+  The first two are labelled a painting and a map, not photographs.
+- Static QA after regeneration: verify-pages.ps1 10/10 pages OK with 0
+  problems; EN/FR/AR data attribute counts match on every page; 103 sources
+  defined, cited and uncited 0; no duplicate IDs or bad anchors.
+- link-audit.ps1: 903 internal links, 0 problems. image-audit.ps1: 34 unique
+  local JPEGs decoded with no duplicate hashes; the lowest Laplacian variance
+  belongs to the intentionally smooth c. 1660s painting.
+- Browser checks: EN/FR/AR cycle changed the section kicker, heading, card copy,
+  captions, alt text, nav item and html lang/dir correctly. All four new images
+  decoded at their declared dimensions and returned HTTP 200. 0 console errors.
+  The only failed network request seen was YouTube's third-party log_event
+  telemetry from the existing guide embed, not a site asset.
+- Nav overflow: 11 links fit without horizontal overflow at 1440px and 1000px.
+  At 980px/768px the mobile menu takes over. Real 390px iframe checks in EN and
+  AR showed single-column cards/figures, no document overflow, and an open menu
+  with aria-expanded=true and all 11 links inside the viewport.
+- Lighthouse: accessibility 1.00, best practices 1.00, SEO 1.00, 0 failures on
+  all ten pages. Publication details are recorded in the final release note
+  appended below.
