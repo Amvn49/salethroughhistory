@@ -300,3 +300,33 @@ FINAL IMAGE AND RELEASE QA (2026-11-29)
   the hero at 1920x1440, EN/FR/AR lightbox captions/alts/credits and keyboard
   controls passed, 0 console errors, and Lighthouse 1.00/1.00/1.00 on all ten
   pages. All 42 published HTML/CSS/JS/image files matched local SHA-256 hashes.
+
+AIRPORT PHOTOGRAPH REPLACEMENT — 2026-11-29
+- Goal: replace the two current Rabat–Salé Airport photographs with clearer,
+  authentic views of the old existing airport, without implying that the new
+  terminal is operational.
+- Verified Commons originals:
+  1. File:Salé Airport.jpg — 4032x3024, 28 July 2019, Anass Sedrati,
+     CC BY-SA 4.0. Its description identifies the entrance of Rabat–Salé
+     Airport in Salé; it gives coordinates 34.035819, -6.748353 and is
+     categorised as 2019 at Rabat–Salé Airport.
+  2. File:Reflets - aéroport Rabat-Salé.JPG — 4608x3456, October 2012,
+     Frenchinmorocco, CC BY-SA 3.0. Its description identifies a facade of
+     Rabat–Salé Airport and it is categorised under Rabat–Salé Airport.
+- Downloaded 1920x1440 Wikimedia derivatives of those originals into
+  assets/images/airport-entrance-2019.jpg and airport-facade-2012.jpg. No
+  upscaling, AI generation, construction-site image or unrelated airport was
+  used. Laplacian variance: 1766.3 and 1255.3; both load at 1920x1440.
+- Home #airport now uses the entrance and facade photographs; Modern Salé
+  #modern-airport uses the entrance photograph. EN/FR/AR alt text, captions,
+  citation numbers [92]-[93], source URLs, author/licence notes and the credits
+  table were updated together. Expansion figures and the "opening not
+  confirmed" wording remain separate and unchanged.
+- Final generator run: 10/10 pages OK, 95/95 sources defined/cited/uncited 0,
+  0 static problems; 840 internal links with 0 problems.
+- Browser: 30/30 desktop page/language checks and 30/30 simulated 390px mobile
+  checks passed; 219 decoded image placements, 0 broken, 0 bad alts, correct
+  EN/FR/AR captions and RTL/LTR, 0 console errors, Lighthouse
+  1.00/1.00/1.00 on all ten pages.
+- Publication: committed and pushed from the clean sale-deploy clone to
+  Amvn49/salethroughhistory main. radio100/ and raja-legacy/ were untouched.

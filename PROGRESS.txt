@@ -200,6 +200,24 @@ STAGES
         published HTML/CSS/JS/image files matched local SHA-256 hashes.
        radio100/ and raja-legacy/ were not touched.
 
+[x] 15. Authentic old-airport photographs replaced and republished (2026-11-29).
+     - Replaced the seasonal 2026 AFCON-decorated image and the disliked 2
+       November 2026 image with two verified Wikimedia Commons photographs of
+       the existing old airport: the Salé Airport entrance, 28 July 2019, Anass
+       Sedrati, CC BY-SA 4.0 (with Commons coordinates at the airport); and a
+       Rabat–Salé Airport facade, October 2012, Frenchinmorocco, CC BY-SA 3.0
+       (described and categorised as the airport).
+     - Used 1920x1440 Commons derivatives, not upscales or AI images. Updated
+       EN/FR/AR alts, captions, source entries [92]-[93] and the credits table.
+       Home shows both photographs; Modern Salé shows the entrance photograph.
+       The expansion figures and "opening not confirmed" wording are unchanged.
+     - Static QA: 10/10 pages OK, 95/95 sources cited, 0 problems, 840 internal
+       links with 0 problems. Desktop 30/30, simulated 390px mobile 30/30,
+       219 decoded image placements with 0 broken and 0 bad alt translations,
+       0 console errors, Lighthouse 1.00/1.00/1.00 on all ten pages.
+     - Published from the clean sale-deploy clone; radio100/ and raja-legacy/
+       were not touched.
+
 NOTES / DECISIONS
 -----------------
 - Existing eight pages and all verified content must be preserved.
@@ -212,8 +230,8 @@ NOTES / DECISIONS
   and the AfDB PEMARS record (Status: Ongoing, updated 2026-11-24). ONDA is
   linked as the official current-information destination; its site was blocked
   by Cloudflare during the direct check, so no opening claim is made.
-- Recent airport photographs verify the place only. None is presented as proof
-  that the new terminal is open.
+- Airport photographs show the existing old airport and verify the place only.
+  None is presented as proof that the new terminal is open.
 - Oulja's temporary location and new-complex figures come from the dated Le360
   report [94], checked 2026-11-29; early-2027 handover is a reported target, not
   an announced opening. The verified Commons image [95] shows only the temporary
