@@ -292,3 +292,11 @@ FINAL IMAGE AND RELEASE QA (2026-11-29)
 - Screenshots were captured for the earlier passes but not visually inspected
   by the model; final verification used decoded pixels, source metadata,
   rendered geometry, links, console output and Lighthouse.
+- Published commit: 29a3165570fca9e2bf895712ed4124043f50899f on
+  Amvn49/salethroughhistory main. GitHub Pages finished building that commit
+  and https://amvn49.github.io/salethroughhistory/ was then re-verified: 10/10
+  pages HTTP 200, 30/30 page/language desktop checks passed, 30/30 simulated
+  390px mobile checks passed, 219 decoded image placements with 0 broken,
+  the hero at 1920x1440, EN/FR/AR lightbox captions/alts/credits and keyboard
+  controls passed, 0 console errors, and Lighthouse 1.00/1.00/1.00 on all ten
+  pages. All 42 published HTML/CSS/JS/image files matched local SHA-256 hashes.

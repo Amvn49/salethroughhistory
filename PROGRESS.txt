@@ -192,7 +192,12 @@ STAGES
      - Final generator run and static QA: 10/10 pages OK, 95/95 sources cited,
        0 problems. Lighthouse 1.00/1.00/1.00 on all ten pages.
      - Published from the clean sale-deploy clone to Amvn49/salethroughhistory
-       main; GitHub Pages URL: https://amvn49.github.io/salethroughhistory/.
+       main as commit 29a3165570fca9e2bf895712ed4124043f50899f; GitHub Pages
+        URL: https://amvn49.github.io/salethroughhistory/. After the Pages
+        build completed, live re-verification passed 30/30 desktop and 30/30
+        simulated 390px mobile checks, 219 decoded images, gallery/lightbox in
+        EN/FR/AR and Lighthouse 1.00/1.00/1.00 on all ten pages. All 42
+        published HTML/CSS/JS/image files matched local SHA-256 hashes.
        radio100/ and raja-legacy/ were not touched.
 
 NOTES / DECISIONS
