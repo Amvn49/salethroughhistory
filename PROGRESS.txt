@@ -243,6 +243,10 @@ STAGES
         the 390px menu opens with no body overflow in LTR and RTL, all new
         images decoded, 0 console errors and Lighthouse 1.00/1.00/1.00 on all
         ten pages.
+      - Published from the clean sale-deploy clone as commit b6cae93; Pages run
+        46243789894 succeeded. All 54 live files matched local SHA-256 hashes.
+        Live EN/FR/AR, 10-page navigation, image, console and Lighthouse checks
+        passed. radio100/ and raja-legacy/ were not touched.
 
 NOTES / DECISIONS
 -----------------

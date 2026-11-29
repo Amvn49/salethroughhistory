@@ -378,5 +378,25 @@ BOUREGREG CORSAIRS SECTION — 2026-11-29
   AR showed single-column cards/figures, no document overflow, and an open menu
   with aria-expanded=true and all 11 links inside the viewport.
 - Lighthouse: accessibility 1.00, best practices 1.00, SEO 1.00, 0 failures on
-  all ten pages. Publication details are recorded in the final release note
-  appended below.
+  all ten pages.
+
+FINAL CORSAIRS RELEASE VERIFICATION (2026-11-29)
+------------------------------------------------
+- Published commit: b6cae939102b59b13379cf517bfa9f0ca7e5059a on
+  Amvn49/salethroughhistory main, from the clean sale-deploy clone. Pages run
+  46243789894 completed successfully for that commit.
+- All 54 published repository files (10 HTML pages, CSS, JS, sitemap, text
+  records and 34 JPEGs) were fetched from https://amvn49.github.io/salethroughhistory/
+  and matched local SHA-256 hashes exactly. No radio100/ or raja-legacy/ file
+  was copied, committed or published.
+- Live history.html#corsairs checks: EN/FR/AR kicker, heading, cards, timeline,
+  captions, image alts, nav label and html lang/dir all correct; six cards, four
+  timeline entries and four figures present; all four images decoded at their
+  declared dimensions and returned HTTP 200; 0 console errors.
+- Live check across all ten pages: 11 nav links on every page, one
+  aria-current="page", no horizontal overflow and 0 console errors.
+- Live Lighthouse on history.html: accessibility 1.00, best practices 1.00,
+  SEO 1.00, 0 failures.
+- Only Salé project files were touched. The generator and canonical sources
+  remain in C:\Users\bella\AppData\Local\Temp\opencode\; the live site is the
+  generated static output, not a new repository or website.
