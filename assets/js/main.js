@@ -8,10 +8,31 @@
   root.classList.add("js");
 
   var STORAGE_KEY = "sale-memoire-lang";
-  var SUPPORTED = ["en", "ar"];
+  var SUPPORTED = ["en", "fr", "ar"];
+  var LANG_ORDER = ["en", "fr", "ar"];
   var currentLang = "en";
   var currentIndex = 0;
   var lastFocused = null;
+
+  var TEXT = {
+    next: {
+      en: "Français",
+      fr: "العربية",
+      ar: "English"
+    },
+    nextLabel: {
+      en: "Français — Switch language to French",
+      fr: "العربية — التبديل إلى اللغة العربية",
+      ar: "English — Switch language to English"
+    },
+    menuOpen: { en: "Open menu", fr: "Ouvrir le menu", ar: "فتح القائمة" },
+    menuClose: { en: "Close menu", fr: "Fermer le menu", ar: "إغلاق القائمة" },
+    galleryPrefix: {
+      en: "Open photograph: ",
+      fr: "Ouvrir la photographie : ",
+      ar: "فتح الصورة: "
+    }
+  };
 
   var langButtons = Array.prototype.slice.call(document.querySelectorAll(".lang-toggle"));
   var menuToggle = document.getElementById("menuToggle");
@@ -46,8 +67,14 @@
   function initialLanguage() {
     var saved = storedLanguage();
     if (saved) return saved;
-    var browserLang = (window.navigator.language || "en").toLowerCase();
-    return browserLang.indexOf("ar") === 0 ? "ar" : "en";
+    var candidates = window.navigator.languages || [window.navigator.language || "en"];
+    for (var i = 0; i < candidates.length; i += 1) {
+      var value = String(candidates[i] || "").toLowerCase();
+      if (value.indexOf("ar") === 0) return "ar";
+      if (value.indexOf("fr") === 0) return "fr";
+      if (value.indexOf("en") === 0) return "en";
+    }
+    return "en";
   }
 
   function setMenu(open) {
@@ -56,10 +83,16 @@
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute(
       "aria-label",
-      open
-        ? currentLang === "ar" ? "إغلاق القائمة" : "Close menu"
-        : currentLang === "ar" ? "فتح القائمة" : "Open menu"
+      open ? TEXT.menuClose[currentLang] : TEXT.menuOpen[currentLang]
     );
+  }
+
+  function setLanguageButtons() {
+    langButtons.forEach(function (button) {
+      button.setAttribute("aria-label", TEXT.nextLabel[currentLang]);
+      var label = button.querySelector("[data-en]");
+      if (label) label.textContent = TEXT.next[currentLang];
+    });
   }
 
   function applyLanguage(lang, persist) {
@@ -71,6 +104,7 @@
 
     document.querySelectorAll("[data-en][data-ar]").forEach(function (el) {
       var value = el.dataset[lang];
+      if (typeof value === "undefined") value = el.dataset.en;
       if (typeof value === "undefined") return;
       if (el.tagName === "META") {
         el.setAttribute("content", value);
@@ -82,28 +116,30 @@
     });
 
     document.querySelectorAll("[data-alt-en][data-alt-ar]").forEach(function (el) {
-      el.setAttribute("alt", el.getAttribute("data-alt-" + lang) || "");
+      el.setAttribute("alt", el.getAttribute("data-alt-" + lang) || el.getAttribute("data-alt-en") || "");
     });
 
     document.querySelectorAll("[data-aria-en][data-aria-ar]").forEach(function (el) {
-      el.setAttribute("aria-label", el.getAttribute("data-aria-" + lang) || "");
+      el.setAttribute("aria-label", el.getAttribute("data-aria-" + lang) || el.getAttribute("data-aria-en") || "");
+    });
+
+    document.querySelectorAll("[data-title-en][data-title-ar]").forEach(function (el) {
+      el.setAttribute("title", el.getAttribute("data-title-" + lang) || el.getAttribute("data-title-en") || "");
     });
 
     document.querySelectorAll("[data-caption-en][data-caption-ar]").forEach(function (el) {
       /* Gallery buttons use these attributes for labels; never replace their content. */
       if (el.classList && el.classList.contains("gallery-item")) return;
-      el.textContent = el.getAttribute("data-caption-" + lang) || "";
+      el.textContent = el.getAttribute("data-caption-" + lang) || el.getAttribute("data-caption-en") || "";
     });
 
     galleryButtons.forEach(function (button, index) {
-      var caption = button.getAttribute("data-caption-" + lang) || "";
-      button.setAttribute(
-        "aria-label",
-        (lang === "ar" ? "فتح الصورة: " : "Open photograph: ") + caption
-      );
+      var caption = button.getAttribute("data-caption-" + lang) || button.getAttribute("data-caption-en") || "";
+      button.setAttribute("aria-label", TEXT.galleryPrefix[currentLang] + caption);
       if (index === currentIndex && lightbox && lightbox.open) renderLightbox();
     });
 
+    setLanguageButtons();
     setMenu(navlinks ? navlinks.classList.contains("open") : false);
 
     if (persist) saveLanguage(lang);
@@ -145,7 +181,8 @@
 
   langButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      applyLanguage(currentLang === "en" ? "ar" : "en", true);
+      var nextLang = LANG_ORDER[(LANG_ORDER.indexOf(currentLang) + 1) % LANG_ORDER.length];
+      applyLanguage(nextLang, true);
     });
   });
 
