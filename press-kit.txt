@@ -1,0 +1,123 @@
+ذاكرة سلا — MÉMOIRE DE SALÉ
+Minimal press and media kit / Dossier de presse minimal / ملف إعلامي بسيط
+
+Canonical URL / URL canonique / الرابط المعتمد:
+https://amvn49.github.io/salethroughhistory/
+
+========================================================
+BOILERPLATE / NOTICE STANDARD / النبذة القياسية
+========================================================
+
+ENGLISH
+SALÉ — A City's Memory is an independent, non-commercial trilingual cultural documentary about
+Salé, Morocco. Published as a static website in English, French and Arabic, it presents sourced
+history, monuments, a searchable image archive, living heritage, neighbourhood sketches, a visitor
+guide and a proposed community-memory concept. It does not collect personal data, require an
+account or publish contributions automatically.
+
+FRANÇAIS
+SALÉ — Mémoire d'une ville est un documentaire culturel indépendant et non commercial consacré
+à Salé, au Maroc. Publié sous forme de site statique en anglais, en français et en arabe, il propose
+une histoire sourcée, des monuments, un archive d'images consultable, le patrimoine vivant, des
+notices de quartiers, un guide de visite et un concept de mémoire communautaire. Il ne collecte
+aucune donnée personnelle, n'exige pas de compte et ne publie pas automatiquement les contributions.
+
+العربية
+«سلا — ذاكرة مدينة» مشروع وثائقي ثقافي مستقل وغير تجاري عن مدينة سلا بالمغرب. يُنشر كموقع ثابت
+بالإنجليزية والفرنسية والعربية، ويقدّم تاريخاً موثقاً ومعالم وأرشيف صور قابل للبحث وتراثاً حياً
+وبطاقات عن الأحياء ودليل زيارة ومفهوماً لذاكرة مجتمعية. لا يجمع بيانات شخصية ولا يطلب حساباً
+ولا ينشر المساهمات تلقائياً.
+
+========================================================
+KEY FACTS / FAITS ESSENTIELS / حقائق أساسية
+========================================================
+
+EN: Three languages with a single shared URL; English → French → Arabic switcher; Arabic RTL and
+LTR for English/French; no build step, backend, paid API, tracking or visitor accounts. Historical
+claims use numbered sources. Photographs are locally stored with author, source page and licence
+shown in the source-and-credits section. Disputed dates and traditions are labelled rather than
+presented as settled fact. The visitor map uses OpenStreetMap with a verified Salé historic-core
+centre; Rabat-side sites are not presented as Salé monuments.
+
+FR: Trois langues partageant une seule URL ; commutateur anglais → français → arabe ; RTL pour
+l'arabe et LTR pour l'anglais et le français ; aucune étape de compilation, aucun serveur, API payante,
+suivi ou compte visiteur. Les affirmations historiques renvoient à des sources numérotées. Les
+photographies sont stockées localement avec auteur, page source et licence dans la section des
+sources et crédits. Les dates contestées et les traditions sont signalées. La carte utilise
+OpenStreetMap avec un centre vérifié du noyau historique de Salé ; les sites de la rive de Rabat
+ne sont pas présentés comme monuments de Salé.
+
+AR: ثلاث لغات تشترك في رابط واحد، مع تبديل إنجليزي ← فرنسي ← عربي، واتجاه من اليمين إلى اليسار
+للعربية ومن اليسار إلى اليمين للإنجليزية والفرنسية، بلا خطوة بناء أو خادم أو واجهة مدفوعة أو تتبع
+أو حسابات زوار. المعلومات التاريخية مرتبطة بمصادر مرقّمة، والصور مخزنة محلياً مع المؤلف ومصدر
+الصفحة والرخصة في قسم المصادر والحقوق. التواريخ المختلف فيها والروايات موسومة بدل عرضها كحقائق
+مؤكدة. تستخدم الخريطة بيانات OpenStreetMap بمركز موثق للنواة التاريخية بسلا، ولا تُعرض مواقع
+الضفة الرباطية كمعالم سلاوية.
+
+========================================================
+WHAT IS AVAILABLE / ÉLÉMENTS DISPONIBLES / المتاح
+========================================================
+
+- The public website and its numbered source list: see the "Sources & credits" section.
+- The project description: see "About the project".
+- A small archive of verified photographs with source, date status and licence metadata.
+- Two real external video links already presented on the site: the Le360 documentary and an
+  aerial film. Their publishers retain their rights.
+- This press-kit.txt file and contribution-template.txt. These are plain-text documents, not
+  designed branding assets.
+
+========================================================
+NOT SUPPLIED / NON FOURNI / غير متوفر
+========================================================
+
+EN: No approved institutional logo, no press email or phone number, no media download package,
+no model-release or filming permission, and no blanket reuse licence for third-party images or
+films are supplied here. Do not infer that any of these exists. Contact details were not provided
+and have not been invented.
+
+FR: Aucun logo institutionnel approuvé, aucune adresse e-mail ou numéro de téléphone de presse,
+aucun paquet de téléchargement média, aucune autorisation de tournage ou de diffusion d'image de
+personnes, et aucune licence globale de réutilisation des images ou films tiers ne sont fournis.
+Ne déduisez pas que ces éléments existent. Les coordonnées n'ont pas été fournies et n'ont pas
+été inventées.
+
+AR: لا يوجد شعار مؤسسي معتمد، ولا بريد أو رقم هاتف صحفي، ولا حزمة تنزيل إعلامية، ولا إذن تصوير
+أو نشر لصور الأشخاص، ولا رخصة شاملة لإعادة استخدام صور أو أفلام الغير. لا تستنتج وجود أيّ منها،
+فلم تُقدَّم بيانات الاتصال ولم تُخترع.
+
+========================================================
+CREDIT AND REUSE / CRÉDIT ET RÉUTILISATION / النسب وإعادة الاستخدام
+========================================================
+
+EN: For attribution, name the project and give the canonical URL. That is a credit line, not a
+licence. Each photograph keeps the author, source page and licence stated beside it. Each film
+remains the property of its publisher. Verify rights directly with the rights holder before reuse.
+
+FR: Pour la mention, indiquez le nom du projet et l'URL canonique. Il s'agit d'une ligne de crédit,
+et non d'une licence. Chaque photographie conserve l'auteur, la page source et la licence indiqués
+à côté d'elle. Chaque film reste la propriété de son éditeur. Vérifiez les droits directement auprès
+du titulaire avant toute réutilisation.
+
+AR: للنسب اذكر اسم المشروع والرابط المعتمد، فهذا سطر نسب وليس رخصة. تحتفظ كل صورة بمؤلفها وصفحة
+مصدرها ورخصتها المذكورة إلى جانبها، ويبقى كل فيلم مملوكة لناشره. تحقق من الحقوق مباشرة لدى صاحبها
+قبل أي إعادة استخدام.
+
+========================================================
+CONTACT / CONTACT / الاتصال
+========================================================
+
+Not provided. / Non fourni. / غير متوفر.
+
+========================================================
+EDITORIAL NOTE / NOTE ÉDITORIALE / ملاحظة تحريرية
+========================================================
+
+EN: The site distinguishes confirmed information, tradition and dispute. If you quote it,
+preserve those labels and cite the numbered source rather than rewriting uncertain claims as certain.
+
+FR: Le site distingue les informations confirmées, la tradition et le désaccord. Si vous le citez,
+conservez ces mentions et référencez la source numérotée plutôt que de transformer une affirmation
+incertaine en certitude.
+
+AR: يفرّق الموقع بين المعلوم المؤكد والرواية المتداولة وموضع الخلاف، فإذا اقتبست منه فاحتفظ بهذه
+الوسوم واستند إلى المصدر المرقّم بدل تحويل المعلومة غير المؤكدة إلى حقيقة.

@@ -1,0 +1,209 @@
+SALÉ THROUGH HISTORY — FINAL QA REPORT
+======================================
+Date: 2026-11-29
+Scope: local project plus authorised publication of this Salé project only;
+radio100/ and raja-legacy/ excluded.
+
+PAGES
+-----
+index.html, history.html, timeline.html, monuments.html, culture.html,
+modern.html, sports.html, personalities.html, archive.html, guide.html
+
+STATIC CHECKS
+-------------
+Tool: C:\Users\bella\AppData\Local\Temp\opencode\verify-pages.ps1
+Result: 10/10 pages OK, 0 total problems.
+- Translation parity: data-en / data-fr / data-ar counts match on every page.
+- Interface translation parity: alt, aria, title, caption, placeholder,
+  fav-id and fav-active attributes match across all three languages.
+- One html, head, body, main, header and footer per page.
+- No duplicate IDs, no bad local anchors, no bad cross-page anchors.
+- All referenced local assets exist.
+- Exactly one aria-current="page" per page and correct canonical URL.
+- WebPage JSON-LD present on every page.
+- Source list: 95 defined, 95 cited, 0 uncited, 0 undefined. Sources [74]-[80]
+  cover the ONCF/ALSA/tram official website/app records, [81]-[88] the eight
+  earlier Commons photo records, [89]-[91] the official ONDA link, Ministry of
+  Transport project page and AfDB PEMARS status record, [92]-[93] the two
+  recent airport Commons photos, [94] the dated Le360 Oulja report and [95]
+  the verified temporary-Oulja Commons photo. Source descriptions no longer
+  repeat transport prices or schedules.
+- Sitemap: 10 URLs, all lastmod 2026-11-29. Search index: 10 entries; the Home
+  entry includes Mohammed VI Tower, tower-gallery, airport and Oulja terms, the
+  Culture entry includes Oulja/temporary-artisan terms, the Modern entry includes
+  airport/new-terminal terms, and the guide entry uses official-link/unavailable
+  terms instead of fares and times.
+
+BROWSER CHECKS
+--------------
+Local server: http://localhost:8123/ (HTTP 200).
+- Console: 0 errors on all 10 pages.
+- Active navigation, page title and canonical URL correct on all 10 pages.
+- All image URLs returned HTTP 200. Every image decoded successfully: 9 on
+  Home (including both airport photos), 16 on Monuments, 29 on Archive and the
+  remaining page sets; none were broken or pending.
+- The dated, credited photos render on Guide, Modern, Sports, Monuments and
+  Archive. The new Home diptych pairs Bab Lamrissa with the 2023 Mohammed VI
+  Tower view, and the Home tower gallery shows the 2025, 2023 and 2024 images.
+  The 2024 Rabat-side view is captioned as taken from the Kasbah of the Udayas
+  with the tower across the river.
+- OpenStreetMap iframe on guide.html uses the verified bbox and marker, and
+  the full-map link uses the same coordinates.
+- Language cycle EN -> FR -> AR -> EN passed: html lang, dir
+  (ltr/ltr/rtl/ltr), translated link/caption labels, document title and the
+  polite #lang-status announcement all changed correctly.
+- 390px layout was simulated by applying the max-width:760px/480px media rules
+  at the browser's fixed 800px viewport and constraining content to 390px:
+  no horizontal overflow beyond the intended hero-image bleed, menu toggle
+  visible, and the menu opens with aria-expanded=true.
+- Site finder: query "tower" finds archive.html and modern.html; "tower gallery"
+  finds index.html and archive.html. Results update live. The index remains
+  no-cache and still has exactly 10 entries.
+- Archive: 18 records; Daily life filter shows 9, the new tower favourites set
+  aria-pressed and localStorage, and the Favourites filter shows those records.
+- Home tower gallery: three buttons with sequential data-index values. Lightbox
+  opens with the 2025 image, the next control advances to the 2023 image and
+  caption, the previous control returns, and close dismisses the dialog.
+- Official links: ten guide links (tramway, Tram Mobile, ALSA Rabat, Mobi4U,
+  ONCF, ONCF Voyages and the verified apps) and the Mohammed VI Tower link use
+  the verified URLs and switch to "Site officiel" / "Application officielle"
+  / "Télécharger l’application" and Arabic labels.
+- Transport cleanup: no stale fare, journey-time, line-number, ticket-office
+  hour or pass-price string was found in any page body in EN/FR/AR. Guide
+  cards and the operator table say the current values are unavailable and
+  point to the official sources.
+- Creator credit: Home About and the shared footer show "Created and developed
+  by Amine", "Créé et développé par Amine" and "إنشاء وتطوير أمين" in the
+  EN/FR/AR cycle.
+- Site finder query "official app" finds guide.html; the language cycle and
+  RTL/LTR behaviour remain correct after the copy changes.
+- Airport sections: all 30 page/language combinations passed with EN/FR/AR
+  parity, correct RTL/LTR, 0 console errors, 0 broken images and no horizontal
+  overflow. Home #airport and Modern #modern-airport each contain the exact
+  ONDA link, citations point back to the Home source list, and no page claims
+  the new terminal is open.
+- Site finder: "Rabat-Salé Airport" and "Rabat-Sale Airport" both find Home and
+  Modern; "new terminal" finds both in English, "nouveau terminal" finds
+  Modern in French, and "مطار الرباط" / "المحطة الجديدة" find both in Arabic.
+  Hyphens and en dashes are now normalised in the local finder.
+- Oulja final pass: all 30 page/language combinations passed with EN/FR/AR
+  parity, correct RTL/LTR, 0 console errors, 0 broken images, 0 horizontal
+  overflow and working finder. Home #oulja, Culture #oulja and the Archive
+  record contain the verified image and the Oulja/temporary-location terms in
+  all three languages. Citations [94]/[95] resolve to the Home source list.
+- Global rendered link check: 10 fetched pages, 0 broken internal links,
+  0 bad local or cross-page anchors and 0 undefined citations; 95 sources
+  defined and cited. Finder queries "Oulja", "oulja" and "الولجة" each return
+  Home and Culture; "Rabat-Sale" and "Rabat–Salé" both find the airport pages.
+- Simulated 390px layouts passed in 20 EN/AR checks: single-column grids,
+  visible menu toggle, no body overflow in LTR or RTL.
+- Lighthouse: accessibility 1.00, best practices 1.00, SEO 1.00 and no
+  failures on all 10 pages.
+
+SOURCE AND IMAGE VERIFICATION
+-----------------------------
+- Official websites rechecked in the browser on 2026-11-29: tram-way.ma,
+  alsa.ma/rabat, oncf.ma (redirects to /fr/) and oncf-voyages.ma. All loaded
+  with their expected operator titles.
+- Official tram app: App Store id1588746412 and Google Play fr.airweb.rabat,
+  developer TRANSDEV RABAT SALE; the Google Play record was updated in 2026.
+- Official ONCF Voyages app: App Store id6743938200 and Google Play
+  ma.oncf.oncfmobileapp, publisher Office National des Chemins de Fer / ONCF.
+- Official ALSA Mobi4U app: App Store id1584995344 and Google Play
+  com.alsa.app.maas; the listing names Rabat, Morocco.
+- No separate ONCF TRAFIC app listing could be verified from the operator or
+  store searches, so no unconfirmed traffic-app URL was added. Current traffic
+  information is directed to the verified ONCF website/app and labelled
+  unavailable on this static page.
+- No transport fares, times, ticket-office hours or pass prices are copied
+  into the site; source descriptions only say where to check current values.
+- Airport status checked on 2026-11-29: the Ministry of Transport project page
+  publishes the new-terminal dimensions, 2M-to-5M capacity target, 1,300-car
+  park and aircraft stands; the AfDB PEMARS record says Status: Ongoing,
+  planned completion 30 June 2026, last updated 24 November 2026. Neither
+  confirms passenger opening. ONDA is linked as the official information
+  source; direct checks were blocked by Cloudflare, so no opening date is
+  claimed.
+- Two additional Commons files were checked for description, date, author,
+  licence and place: Salé Airport decorated for AFCON, 8 January 2026, Anass
+  Sedrati, CC BY-SA 4.0; Rabat–Salé Airport, 2 November 2026, Ideophagous,
+  CC BY-SA 4.0. Their captions verify the place only, not a new-terminal
+  opening.
+- Oulja report checked on 2026-11-29: the Le360 article dated 21 November 2026
+  states that work on the new complex began in July 2024, gives up to 126
+  workshops/shops, about 100 artisans temporarily at the northern exit of Salé
+  on the Kénitra road, and an expected handover in early 2027; the site labels
+  that handover a target rather than a confirmed opening.
+- The temporary Oulja Commons file was checked for description, date, author,
+  licence and coordinates: 31 October 2025, Anass Sedrati, CC BY-SA 4.0, at the
+  temporary exhibition area on the Kénitra road. It is not relabelled as the
+  completed new complex.
+- Eight Commons files were checked for description, date, author and licence:
+  tram 2026 (CAPTAIN RAJU, CC0); tower 2025 (10saiss, CC BY-SA 4.0);
+  stadium 2019 (KSKB1935, CC BY-SA 4.0); Tabriquet station 2019
+  (Anass Sedrati, CC BY-SA 4.0); Rabat bus 2023 (Turdyfirst, CC BY-SA 4.0);
+  Assalam Mosque 2022 (Mounir Neddi, CC BY-SA 4.0); Mohammed VI Tower above
+  the Bouregreg 2023 (RG TLV, CC BY 2.0); Kasbah walls in Rabat with the tower
+  across the river 2024 (Petar Milošević, CC BY-SA 4.0). Their Commons records
+  were checked again on 2026-11-29.
+- No verified Technopolis photograph was found; the page states this.
+
+SCREENSHOTS
+-----------
+Saved in C:\Users\bella\AppData\Local\Temp\opencode\screenshots\:
+- home-desktop-en.png
+- modern-desktop-en.png
+- modern-official-en.png
+- sports-desktop-en.png
+- monuments-neighbourhood-en.png
+- archive-new-photos-en.png
+- guide-official-en.png
+- guide-official-ar.png
+- guide-desktop-ar.png
+- modern-mobile-en.png
+- guide-mobile-ar.png
+Earlier baseline captures remain in the same folder. Screenshots were
+captured but not visually inspected by the model. No new screenshot was added
+for the transport-copy, airport or Oulja edits; those rounds were checked
+through the DOM, computed geometry, decoded images, official records and
+Lighthouse.
+
+MANUAL VERIFICATION STILL NEEDED
+--------------------------------
+- Monument closing days, admission fees, Great Mosque interior access and
+  Borj Adoumoue / Kasbah of Gnaouas access.
+- Current transport fares, timetables, traffic details, ticket-office hours,
+  pass prices and stop-level details: intentionally not published here; check
+  the linked official websites/apps on the travel day.
+- Rabat–Salé Airport new-terminal passenger opening, current terminal use and
+  live flight information: check ONDA directly; the official pages checked
+  here do not confirm an opening.
+- Oulja new-complex handover, final workshop allocation and any public opening
+  or visitor route: check the Bouregreg agency or a later local report; the
+  early-2027 handover in [94] is a reported target, not a confirmed opening.
+- Exact per-direction tram departures, ALSA urban fares and station-specific
+  ONCF Salé fares/timetables were not verified in current text form and are
+  labelled unavailable rather than guessed.
+- A separate ONCF TRAFIC app listing could not be verified; no URL was added.
+- Mohammed VI Tower public opening hours, ticket prices, reservation rules
+  and visitor route are not published on the official pages checked.
+- Technopolis public tour timetable, verified startup count and a freely
+  licensed photograph showing the site.
+- Sports venue opening hours, booking rules, current club division and the
+  disputed stadium capacities.
+- HCP table cells, some monument coordinates and disputed historical dates
+  remain suitable for manual cross-checking.
+
+NOT IMPLEMENTED (BY DESIGN / PENDING APPROVAL)
+----------------------------------------------
+- Community contribution backend or submission form; only the static
+  draft/download concept remains.
+- Language-specific hreflang links; only x-default is published.
+- Before-after image slider; no verified historic/present pair was supplied.
+- Leaflet or another external map library; the OSM iframe is retained.
+- Invented press contacts, logo assets, media-licence claims or approved
+  images were not added.
+- Commit, push and GitHub Pages publication are authorised for this Salé
+  project only. The local working root has no .git directory; deployment uses
+  a clean clone of Amvn49/salethroughhistory with only Salé site files copied.
+  radio100/ and raja-legacy/ were not modified.

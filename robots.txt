@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://amvn49.github.io/salethroughhistory/sitemap.xml

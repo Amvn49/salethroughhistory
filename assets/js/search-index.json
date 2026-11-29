@@ -1,0 +1,112 @@
+[
+  {
+    "page": "home",
+    "url": "index.html",
+    "title": { "en": "Home", "fr": "Accueil", "ar": "الرئيسية" },
+    "description": {
+      "en": "Start here: Bab Lamrissa, the Mohammed VI Tower, a tower gallery, Rabat–Salé Airport, Oulja pottery, quick routes and full sources.",
+      "fr": "Commencez ici : Bab Lamrissa, la Tour Mohammed VI, une galerie de la tour, l'aéroport de Rabat–Salé, la poterie de l'Oulja, des accès rapides et toutes les sources.",
+      "ar": "ابدأ هنا: باب لمريسة وبرج محمد السادس، ومعرض للبرج، ومطار الرباط–سلا، وخزف الولجة، وصول سريع وكل المصادر."
+    },
+    "terms": ["Salé", "Bab Lamrissa", "Mohammed VI Tower", "tower gallery", "Rabat–Salé Airport", "ONDA", "airport expansion", "new terminal", "Bouregreg", "Oulja", "Oulja pottery", "temporary artisans", "Kénitra road", "introduction", "story", "sources", "credits", "مدينة سلا", "باب لمريسة", "برج محمد السادس", "معرض البرج", "مطار الرباط–سلا", "المحطة الجديدة", "الولجة", "خزف الولجة", "الحرفيون المؤقتون", "طريق القنيطرة", "المصادر"]
+  },
+  {
+    "page": "history",
+    "url": "history.html",
+    "title": { "en": "History", "fr": "Histoire", "ar": "التاريخ" },
+    "description": {
+      "en": "Foundations, the Almohad and Marinid periods, the corsair republic and Salé in wider Moroccan and Rabat context.",
+      "fr": "Fondations, périodes almohade et mérinide, république des corsaires et Salé dans le contexte marocain et rabatite.",
+      "ar": "التأسيس، والعصر الموحدي والمريني، وجمهورية القراصنة، وسلا في سياقها المغربي والرباطي."
+    },
+    "terms": ["foundation", "Almohad", "Marinid", "corsair republic", "Chellah", "Rabat", "Ibn Tumart", "التأسيس", "الموحدون", "المرينيون", "جمهورية القراصنة"]
+  },
+  {
+    "page": "timeline",
+    "url": "timeline.html",
+    "title": { "en": "Timeline", "fr": "Chronologie", "ar": "الزمن" },
+    "description": {
+      "en": "Verified dates in order, with disputed dates and traditions clearly labelled rather than presented as settled fact.",
+      "fr": "Dates vérifiées par ordre chronologique, avec signalement clair des dates contestées et des traditions.",
+      "ar": "تواريخ موثقة مرتبة زمنياً، مع تمييز واضح للتواريخ المختلف عليها والروايات التقليدية."
+    },
+    "terms": ["dates", "centuries", "timeline", "1196", "1333", "1624", "تواريخ", "قرون", "الزمن"]
+  },
+  {
+    "page": "monuments",
+    "url": "monuments.html",
+    "title": { "en": "Monuments", "fr": "Monuments", "ar": "المعالم" },
+    "description": {
+      "en": "Medina, Great Mosque, Abu al-Hasan Madrasa, Bab Lamrissa, Borj Adoumoue, Kasbah of Gnaouas, riverfront and neighbourhoods.",
+      "fr": "Médina, Grande Mosquée, médersa Abou al-Hasan, Bab Lamrissa, Borj Adoumoue, kasbah des Gnaouas, front de mer et quartiers.",
+      "ar": "المدينة العتيقة، الجامع الأعظم، المدرسة أبو الحسن، باب لمريسة، برج أدوموي، قصبة الغناوة، الواجهة البحرية والأحياء."
+    },
+    "terms": ["Great Mosque", "madrasa", "Bab Lamrissa", "Borj Adoumoue", "Kasbah", "medina", " Bouregreg", "map", "الجامع الأعظم", "المدرسة", "باب لمريسة", "برج أدوموي", "القصبة"]
+  },
+  {
+    "page": "culture",
+    "url": "culture.html",
+    "title": { "en": "Culture", "fr": "Culture", "ar": "الثقافة" },
+    "description": {
+      "en": "Crafts, Oulja pottery and its temporary artisans, caftan and embroidery, festivals, food, modern Salé, Salé and Rabat, glossary and press information.",
+      "fr": "Artisanats, poterie de l'Oulja et ses artisans temporaires, caftan et broderie, festivals, gastronomie, Salé moderne, Salé et Rabat, glossaire et informations presse.",
+      "ar": "الحِرَف وخزف الولجة وحرفيوه المؤقتون والقفطان والتطريز والمهرجانات والطعام وسلا المعاصرة وسلا والرباط والمصطلحات ومعلومات الصحافة."
+    },
+    "terms": ["pottery", "Oulja", "Oulja pottery", "temporary artisans", "Kénitra road", "new complex", "caftan", "Gnawa", "Malhun", "zaffa", "festival", "gastronomy", "glossary", "الخزف", "الولجة", "خزف الولجة", "الحرفيون المؤقتون", "طريق القنيطرة", "المجمع الجديد", "القفطان", "الغناوة", "المهرجانات", "المصطلحات"]
+  },
+  {
+    "page": "personalities",
+    "url": "personalities.html",
+    "title": { "en": "Personalities", "fr": "Figures", "ar": "الأشخاص" },
+    "description": {
+      "en": "Writers, scholars, navigators and artists linked to Salé. Biographical disputes and uncertain birthplaces are stated openly.",
+      "fr": "Écrivains, savants, navigateurs et artistes liés à Salé. Les désaccords biographiques et lieux de naissance incertains sont signalés.",
+      "ar": "كتاب وعلماء وملاحون وفنانون مرتبطون بسلا. تُذكر الخلافات في سيرهم ومواقع الميلاد غير المؤكدة بوضوح."
+    },
+    "terms": ["Abu al-Hasan", "Ibn Tumart", "corsairs", "Abdellah Taïa", "Chaim ibn Attar", "people", "scholars", "الأشخاص", "العلماء", "الكتاب"]
+  },
+  {
+    "page": "archive",
+    "url": "archive.html",
+    "title": { "en": "Archive", "fr": "Archives", "ar": "الأرشيف" },
+    "description": {
+      "en": "Searchable verified-image archive, gallery and film, favourites, press kit and a static contribution template.",
+      "fr": "Archives d'images vérifiées avec recherche, galerie et film, favoris, dossier presse et modèle de contribution statique.",
+      "ar": "أرشيف صور موثق قابل للبحث، ومعرض وفيلم، ومفضلة، وملف صحافة، ونموذج مساهمة ثابت."
+    },
+    "terms": ["search", "photographs", "gallery", "film", "favourites", "press kit", "contribute", "tram", "Mohammed VI Tower", "stadium", "بحث", "صور", "معرض", "فيلم", "المفضلة", "ملف الصحافة", "الترام", "برج محمد السادس"]
+  },
+  {
+    "page": "guide",
+    "url": "guide.html",
+    "title": { "en": "Visitor Guide", "fr": "Guide du visiteur", "ar": "دليل الزائر" },
+    "description": {
+      "en": "Official tram, ALSA and ONCF website and app links, clearly unavailable transport details, a walking route and a map.",
+      "fr": "Liens vers les sites et applications officiels du tramway, d'ALSA et de l'ONCF, détails de transport signalés comme non disponibles, parcours à pied et carte.",
+      "ar": "روابط المواقع والتطبيقات الرسمية للترام وALSA وONCF، وتفاصيل النقل الموسومة بأنها غير متاحة، ومسار مشياً وخريطة."
+    },
+    "terms": ["tram", "tramway", "Tram Mobile", "ALSA", "Mobi4U", "ONCF", "ONCF Voyages", "bus", "airport shuttle", "official website", "official app", "download app", "unavailable", "walking", "map", "الترام", "تطبيق الترام", "الحافلات", "Mobi4U", "المطار", "غير متاحة", "الموقع الرسمي", "التطبيق الرسمي", "تنزيل التطبيق", "الخريطة"]
+  },
+  {
+    "page": "modern",
+    "url": "modern.html",
+    "title": { "en": "Modern Salé", "fr": "Salé moderne", "ar": "سلا المعاصرة" },
+    "description": {
+      "en": "Mohammed VI Tower, Rabat–Salé Airport, Technopolis in Salé and the economic and technological development of the city, with sources and clear limits.",
+      "fr": "Tour Mohammed VI, aéroport de Rabat–Salé, Technopolis à Salé et le développement économique et technologique de la ville, avec sources et limites claires.",
+      "ar": "برج محمد السادس، ومطار الرباط–سلا، وتكنوبوليس بسلا، والتنمية الاقتصادية والتكنولوجية للمدينة، مع المصادر وحدود واضحة."
+    },
+    "terms": ["Mohammed VI Tower", "Rabat–Salé Airport", "ONDA", "new terminal", "nouveau terminal", "Official Website", "Technopolis", "Salé", "technology", "economy", "development", "برج محمد السادس", "مطار الرباط–سلا", "المحطة الجديدة", "الموقع الرسمي", "تكنوبوليس", "سلا", "التكنولوجيا", "الاقتصاد"]
+  },
+  {
+    "page": "sports",
+    "url": "sports.html",
+    "title": { "en": "Sports", "fr": "Sports", "ar": "الرياضة" },
+    "description": {
+      "en": "Association Sportive de Salé, football and basketball, the Mohammed VI Football Academy and local sports facilities.",
+      "fr": "Association Sportive de Salé, football et basket-ball, Académie Mohammed VI de Football et équipements sportifs locaux.",
+      "ar": "الجمعية الرياضية بسلا، كرة القدم وكرة السلة، أكاديمية محمد السادس لكرة القدم، والمرافق الرياضية المحلية."
+    },
+    "terms": ["ASS", "football", "basketball", "Mohammed VI Football Academy", "stadium", "sports facilities", "الجمعية الرياضية بسلا", "كرة القدم", "كرة السلة", "أكاديمية محمد السادس", "الملاعب"]
+  }
+]

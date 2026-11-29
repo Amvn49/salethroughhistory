@@ -1,5 +1,5 @@
 /* SALÉ — Mémoire d'une ville
-   Language switcher, navigation, reveal animations and gallery lightbox */
+   Language switcher, navigation, archive tools, reveal animations and gallery lightbox */
 
 (function () {
   "use strict";
@@ -8,11 +8,13 @@
   root.classList.add("js");
 
   var STORAGE_KEY = "sale-memoire-lang";
+  var FAVOURITES_KEY = "sale-memoire-favourites";
   var SUPPORTED = ["en", "fr", "ar"];
   var LANG_ORDER = ["en", "fr", "ar"];
   var currentLang = "en";
   var currentIndex = 0;
   var lastFocused = null;
+  var activeFilter = "all";
 
   var TEXT = {
     next: {
@@ -31,13 +33,55 @@
       en: "Open photograph: ",
       fr: "Ouvrir la photographie : ",
       ar: "فتح الصورة: "
-    }
+    },
+    showingAll: {
+      en: "Showing all {count} archive records.",
+      fr: "Affichage des {count} notices d'archives.",
+      ar: "عرض جميع بطاقات الأرشيف البالغة {count}."
+    },
+    showingSome: {
+      en: "Showing {count} of {total} archive records.",
+      fr: "Affichage de {count} notices sur {total}.",
+      ar: "عرض {count} من {total} بطاقة في الأرشيف."
+    },
+    noResults: {
+      en: "No archive records match this search and filter.",
+      fr: "Aucune notice d'archives ne correspond à cette recherche et à ce filtre.",
+      ar: "لا توجد بطاقات أرشيف تطابق هذا البحث وهذا التصفية."
+    },
+    noFavourites: {
+      en: "No favourites are saved in this browser.",
+      fr: "Aucun favori n'est enregistré dans ce navigateur.",
+      ar: "لا توجد مفضلة محفوظة في هذا المتصفح."
+    },
+    searchPrompt: {
+      en: "Type at least two letters to search.",
+      fr: "Saisissez au moins deux lettres pour rechercher.",
+      ar: "اكتب حرفين على الأقل للبحث."
+    },
+    searchCount: {
+      en: "{count} matching page(s).",
+      fr: "{count} page(s) correspondante(s).",
+      ar: "{count} صفحة مطابقة."
+    },
+    searchNoResults: {
+      en: "No pages match this search. Try another word or use the menu.",
+      fr: "Aucune page ne correspond. Essayez un autre mot ou utilisez le menu.",
+      ar: "لا توجد صفحات تطابق هذا البحث. جرّب كلمة أخرى أو استخدم القائمة."
+    },
+    searchUnavailable: {
+      en: "The site index could not be loaded. Use the menu to browse.",
+      fr: "L'index du site n'a pas pu être chargé. Utilisez le menu pour naviguer.",
+      ar: "تعذّر تحميل فهرس الموقع. استخدم القائمة للتصفّح."
+    },
+    pageLabel: { en: "Page", fr: "Page", ar: "صفحة" }
   };
 
   var langButtons = Array.prototype.slice.call(document.querySelectorAll(".lang-toggle"));
   var menuToggle = document.getElementById("menuToggle");
   var navlinks = document.getElementById("navlinks");
   var header = document.querySelector(".site-header");
+  var langStatus = document.getElementById("lang-status");
   var galleryButtons = Array.prototype.slice.call(document.querySelectorAll(".gallery-item"));
   var lightbox = document.getElementById("lightbox");
   var lbImage = document.getElementById("lb-image");
@@ -46,6 +90,33 @@
   var lbClose = lightbox ? lightbox.querySelector(".lb-close") : null;
   var lbPrev = lightbox ? lightbox.querySelector(".lb-prev") : null;
   var lbNext = lightbox ? lightbox.querySelector(".lb-next") : null;
+
+  var archiveSearch = document.getElementById("archive-search");
+  var archiveStatus = document.getElementById("archive-status");
+  var archiveCards = Array.prototype.slice.call(document.querySelectorAll("[data-archive-card]"));
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-button"));
+  var favouriteButtons = Array.prototype.slice.call(document.querySelectorAll("[data-fav-id]"));
+  var favourites = loadFavourites();
+
+  var searchToggle = document.getElementById("searchToggle");
+  var searchDialog = document.getElementById("site-search");
+  var searchClose = document.getElementById("searchClose");
+  var searchInput = document.getElementById("site-search-input");
+  var searchStatus = document.getElementById("search-status");
+  var searchResults = document.getElementById("search-results");
+  var searchIndex = [];
+  var searchLoaded = false;
+
+  var archiveCorpus = archiveCards.map(function (card) {
+    var parts = [card.textContent || "", card.getAttribute("data-category") || ""];
+    ["en", "fr", "ar"].forEach(function (lang) {
+      var nodes = card.querySelectorAll("[data-" + lang + "]");
+      Array.prototype.forEach.call(nodes, function (node) {
+        parts.push(node.getAttribute("data-" + lang) || "");
+      });
+    });
+    return { card: card, text: normalise(parts.join(" ")) };
+  });
 
   function storedLanguage() {
     try {
@@ -64,6 +135,24 @@
     }
   }
 
+  function loadFavourites() {
+    try {
+      var parsed = JSON.parse(window.localStorage.getItem(FAVOURITES_KEY) || "[]");
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (id) { return typeof id === "string"; });
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveFavourites() {
+    try {
+      window.localStorage.setItem(FAVOURITES_KEY, JSON.stringify(favourites));
+    } catch (error) {
+      /* Favourites remain usable for this page view only. */
+    }
+  }
+
   function initialLanguage() {
     var saved = storedLanguage();
     if (saved) return saved;
@@ -75,6 +164,87 @@
       if (value.indexOf("en") === 0) return "en";
     }
     return "en";
+  }
+
+  function normalise(value) {
+    var text = String(value || "").toLowerCase();
+    if (typeof text.normalize === "function") {
+      text = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    return text
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ة/g, "ه")
+      .replace(/ى/g, "ي")
+      .replace(/[-\u2010-\u2015\u2212]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function localValue(element, attribute, lang) {
+    return element.getAttribute(attribute + "-" + lang) || element.getAttribute(attribute + "-en") || "";
+  }
+
+  function favouriteLabel(button, lang, active) {
+    var card = button.closest ? button.closest("[data-archive-card]") : null;
+    var heading = card ? card.querySelector("h3") : null;
+    var title = heading ? localValue(heading, "data", lang).replace(/<[^>]*>/g, "") : "";
+    var label = active ? localValue(button, "data-fav-active", lang) : localValue(button, "data-aria", lang);
+    return title ? label + ": " + title : label;
+  }
+
+  function updateFavouriteButtons() {
+    favouriteButtons.forEach(function (button) {
+      var id = button.getAttribute("data-fav-id");
+      var active = favourites.indexOf(id) !== -1;
+      var star = button.querySelector("span");
+      button.classList.toggle("is-favorite", active);
+      button.setAttribute("aria-pressed", String(active));
+      button.setAttribute("aria-label", favouriteLabel(button, currentLang, active));
+      if (star) star.textContent = active ? "★" : "☆";
+    });
+  }
+
+  function archiveStatusMessage(count, hasQuery) {
+    var total = archiveCards.length;
+    if (count === 0) {
+      if (activeFilter === "favorite" && favourites.length === 0) return TEXT.noFavourites[currentLang];
+      return TEXT.noResults[currentLang];
+    }
+    var template = activeFilter === "all" && !hasQuery ? TEXT.showingAll[currentLang] : TEXT.showingSome[currentLang];
+    return template.replace("{count}", String(count)).replace("{total}", String(total));
+  }
+
+  function filterArchive() {
+    if (!archiveCards.length) return;
+    var query = normalise(archiveSearch ? archiveSearch.value : "");
+    var terms = query ? query.split(" ") : [];
+    var visible = 0;
+
+    archiveCorpus.forEach(function (item) {
+      var card = item.card;
+      var button = card.querySelector("[data-fav-id]");
+      var id = button ? button.getAttribute("data-fav-id") : "";
+      var isFavourite = favourites.indexOf(id) !== -1;
+      var category = card.getAttribute("data-category") || "";
+      var categoryMatch = activeFilter === "all" ||
+        (activeFilter === "favorite" ? isFavourite : category === activeFilter);
+      var textMatch = terms.every(function (term) { return item.text.indexOf(term) !== -1; });
+      var show = categoryMatch && textMatch;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (archiveStatus) archiveStatus.textContent = archiveStatusMessage(visible, terms.length > 0);
+  }
+
+  function setActiveFilter(value) {
+    activeFilter = value;
+    filterButtons.forEach(function (button) {
+      var selected = button.getAttribute("data-filter") === value;
+      button.classList.toggle("is-active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    filterArchive();
   }
 
   function setMenu(open) {
@@ -93,6 +263,13 @@
       var label = button.querySelector("[data-en]");
       if (label) label.textContent = TEXT.next[currentLang];
     });
+  }
+
+  function announceLanguage(lang) {
+    if (!langStatus) return;
+    var message = langStatus.getAttribute("data-" + lang) || langStatus.getAttribute("data-en") || "";
+    langStatus.textContent = "";
+    window.setTimeout(function () { langStatus.textContent = message; }, 50);
   }
 
   function applyLanguage(lang, persist) {
@@ -127,6 +304,10 @@
       el.setAttribute("title", el.getAttribute("data-title-" + lang) || el.getAttribute("data-title-en") || "");
     });
 
+    document.querySelectorAll("[data-placeholder-en][data-placeholder-ar]").forEach(function (el) {
+      el.setAttribute("placeholder", el.getAttribute("data-placeholder-" + lang) || el.getAttribute("data-placeholder-en") || "");
+    });
+
     document.querySelectorAll("[data-caption-en][data-caption-ar]").forEach(function (el) {
       /* Gallery buttons use these attributes for labels; never replace their content. */
       if (el.classList && el.classList.contains("gallery-item")) return;
@@ -141,6 +322,9 @@
 
     setLanguageButtons();
     setMenu(navlinks ? navlinks.classList.contains("open") : false);
+    updateFavouriteButtons();
+    filterArchive();
+    renderSearchResults();
 
     if (persist) saveLanguage(lang);
   }
@@ -179,10 +363,99 @@
     renderLightbox();
   }
 
+  function localised(value) {
+    if (!value) return "";
+    if (typeof value === "string") return value;
+    return value[currentLang] || value.en || "";
+  }
+
+  function setSearchStatus(message) {
+    if (searchStatus) searchStatus.textContent = message;
+  }
+
+  function renderSearchResults() {
+    if (!searchResults || !searchDialog || !searchDialog.open) return;
+    searchResults.textContent = "";
+    var query = normalise(searchInput ? searchInput.value : "").trim();
+    if (query.length < 2) {
+      setSearchStatus(TEXT.searchPrompt[currentLang]);
+      return;
+    }
+    if (!searchLoaded) {
+      setSearchStatus(TEXT.searchUnavailable[currentLang]);
+      return;
+    }
+    var terms = query.split(" ");
+    var matches = searchIndex.filter(function (entry) {
+      var haystack = normalise([
+        localised(entry.title),
+        localised(entry.description),
+        (entry.terms || []).join(" ")
+      ].join(" "));
+      return terms.every(function (term) { return haystack.indexOf(term) !== -1; });
+    });
+    setSearchStatus(TEXT.searchCount[currentLang].replace("{count}", String(matches.length)));
+    if (!matches.length) {
+      var empty = document.createElement("p");
+      empty.className = "search-empty";
+      empty.textContent = TEXT.searchNoResults[currentLang];
+      searchResults.appendChild(empty);
+      return;
+    }
+    matches.forEach(function (entry) {
+      var link = document.createElement("a");
+      link.className = "search-result";
+      link.href = entry.url;
+      var label = document.createElement("small");
+      label.textContent = TEXT.pageLabel[currentLang];
+      var title = document.createElement("strong");
+      title.textContent = localised(entry.title);
+      var description = document.createElement("span");
+      description.textContent = localised(entry.description);
+      link.appendChild(label);
+      link.appendChild(title);
+      link.appendChild(description);
+      searchResults.appendChild(link);
+    });
+  }
+
+  function openSearch() {
+    if (!searchDialog) return;
+    if (typeof searchDialog.showModal === "function") searchDialog.showModal();
+    else searchDialog.setAttribute("open", "");
+    renderSearchResults();
+    if (searchInput && typeof searchInput.focus === "function") searchInput.focus();
+  }
+
+  function closeSearch() {
+    if (!searchDialog) return;
+    if (typeof searchDialog.close === "function") searchDialog.close();
+    else searchDialog.removeAttribute("open");
+  }
+
+  function loadSearchIndex() {
+    if (!searchToggle || typeof fetch !== "function") return;
+    fetch("assets/js/search-index.json", { cache: "no-cache" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("Search index unavailable");
+        return response.json();
+      })
+      .then(function (data) {
+        searchIndex = Array.isArray(data) ? data : [];
+        searchLoaded = true;
+        renderSearchResults();
+      })
+      .catch(function () {
+        searchLoaded = false;
+        renderSearchResults();
+      });
+  }
+
   langButtons.forEach(function (button) {
     button.addEventListener("click", function () {
       var nextLang = LANG_ORDER[(LANG_ORDER.indexOf(currentLang) + 1) % LANG_ORDER.length];
       applyLanguage(nextLang, true);
+      announceLanguage(nextLang);
     });
   });
 
@@ -200,6 +473,28 @@
       if (window.innerWidth > 980) setMenu(false);
     });
   }
+
+  if (archiveSearch) {
+    archiveSearch.addEventListener("input", filterArchive);
+  }
+
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      setActiveFilter(button.getAttribute("data-filter") || "all");
+    });
+  });
+
+  favouriteButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var id = button.getAttribute("data-fav-id");
+      var index = favourites.indexOf(id);
+      if (index === -1) favourites.push(id);
+      else favourites.splice(index, 1);
+      saveFavourites();
+      updateFavouriteButtons();
+      filterArchive();
+    });
+  });
 
   galleryButtons.forEach(function (button, index) {
     button.addEventListener("click", function () {
@@ -220,7 +515,25 @@
     });
   }
 
+  if (searchToggle) searchToggle.addEventListener("click", openSearch);
+  if (searchClose) searchClose.addEventListener("click", closeSearch);
+  if (searchInput) searchInput.addEventListener("input", renderSearchResults);
+  if (searchDialog) {
+    searchDialog.addEventListener("click", function (event) {
+      if (event.target === searchDialog) closeSearch();
+    });
+    searchDialog.addEventListener("close", function () {
+      if (searchToggle && typeof searchToggle.focus === "function") searchToggle.focus();
+    });
+  }
+  loadSearchIndex();
+
   document.addEventListener("keydown", function (event) {
+    if (lightbox && lightbox.open && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+      event.preventDefault();
+      stepLightbox(event.key === "ArrowLeft" ? -1 : 1);
+      return;
+    }
     if (event.key !== "Escape") return;
     setMenu(false);
     if (lightbox && lightbox.open) closeLightbox();
