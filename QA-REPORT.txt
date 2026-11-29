@@ -194,6 +194,20 @@ MANUAL VERIFICATION STILL NEEDED
 - HCP table cells, some monument coordinates and disputed historical dates
   remain suitable for manual cross-checking.
 
+PUBLICATION
+-----------
+- Repository: https://github.com/Amvn49/salethroughhistory (public, main).
+- Pages: https://amvn49.github.io/salethroughhistory/ (legacy Pages source
+  main:/). A Pages build for publication commit
+  e92c551a42a6980a31f247ae38bccdc920b851db reported status "built" and was
+  verified live.
+- Live HTTP checks: all ten HTML pages returned 200; assets/css/style.css,
+  assets/js/main.js, assets/js/search-index.json, the Oulja photo and the
+  airport photo returned 200. radio100/ and raja-legacy/ returned 404.
+- Live browser spot check in EN/FR/AR: correct lang/dir, Oulja and Kénitra
+  wording, Oulja image decoded, 10/10 Home images decoded, finder returns Home
+  and Culture for Oulja/الولجة, 0 console errors and no horizontal overflow.
+
 NOT IMPLEMENTED (BY DESIGN / PENDING APPROVAL)
 ----------------------------------------------
 - Community contribution backend or submission form; only the static
@@ -203,7 +217,7 @@ NOT IMPLEMENTED (BY DESIGN / PENDING APPROVAL)
 - Leaflet or another external map library; the OSM iframe is retained.
 - Invented press contacts, logo assets, media-licence claims or approved
   images were not added.
-- Commit, push and GitHub Pages publication are authorised for this Salé
-  project only. The local working root has no .git directory; deployment uses
-  a clean clone of Amvn49/salethroughhistory with only Salé site files copied.
-  radio100/ and raja-legacy/ were not modified.
+- Commit e92c551 was pushed to Amvn49/salethroughhistory main from a clean
+  clone, and GitHub Pages publication was verified. The local working root
+  still has no .git directory. Only Salé site files were published; radio100/
+  and raja-legacy/ were not modified.

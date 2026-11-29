@@ -122,4 +122,4 @@ If you replace or modify an image, update its credit, date and licence entry in 
 
 ## Publishing note
 
-GitHub Pages serves the repository root directly; keep relative paths such as `assets/css/style.css` unchanged. The owner has explicitly authorised publishing this Salé project to `Amvn49/salethroughhistory` on branch `main`; after publishing, confirm deployment at `https://amvn49.github.io/salethroughhistory/` before treating the live site as updated. Only Salé site files are included; `radio100/` and `raja-legacy/` are excluded.
+GitHub Pages serves the repository root directly; keep relative paths such as `assets/css/style.css` unchanged. The owner authorised publishing this Salé project to `Amvn49/salethroughhistory` on branch `main`; commit `e92c551` was pushed and the live site was verified at `https://amvn49.github.io/salethroughhistory/` on 2026-11-29. All ten pages, styles, scripts, the finder index and the new photographs returned HTTP 200. Only Salé site files are published; `radio100/` and `raja-legacy/` are excluded.

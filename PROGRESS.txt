@@ -146,6 +146,19 @@ STAGES
      - Lighthouse: accessibility 1.00, best practices 1.00, SEO 1.00 and no
        failures on all 10 pages. Final QA complete; local server stopped.
 
+[x] 12. Publication verified (2026-11-29).
+     - Committed the Salé project only to Amvn49/salethroughhistory main as
+       e92c551 and pushed successfully from a clean clone. No radio100/ or
+       raja-legacy/ files were staged or published.
+     - GitHub Pages latest build reports status "built" for commit e92c551.
+       Live checks returned HTTP 200 for all ten pages, CSS/JS/search index,
+       the Oulja photo and the airport photo; radio100/ and raja-legacy/ paths
+       returned 404.
+     - Live browser spot check in EN/FR/AR: correct lang/dir, Oulja section and
+       Kénitra wording, Oulja image decoded, all 10 Home images decoded, finder
+       returns Home and Culture for Oulja/الولجة, 0 console errors and no
+       horizontal overflow.
+
 NOTES / DECISIONS
 -----------------
 - Existing eight pages and all verified content must be preserved.
