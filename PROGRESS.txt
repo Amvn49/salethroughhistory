@@ -159,6 +159,42 @@ STAGES
        returns Home and Culture for Oulja/الولجة, 0 console errors and no
        horizontal overflow.
 
+[x] 13. Language dropdown (local only, 2026-11-29).
+     - Replaced the cycling language button with an accessible dropdown in the
+       canonical header and in the generator-built footer. The button shows
+       the current language; the menu lists العربية, English and Français.
+     - Selecting any option updates the whole page immediately, sets EN/FR to
+       LTR and AR to RTL, marks the selected option, announces the change and
+       saves the language for later pages. Header and footer stay in sync.
+     - Added keyboard support, click-outside closing and synchronized open
+       state; regenerated all ten pages from the canonical sources.
+     - Static check: 10/10 pages OK, 95/95 sources cited, 0 problems. Browser
+       matrix: 30/30 page/language checks passed with 0 console errors,
+       0 broken images and 0 horizontal overflow.
+     - Verified all three options by click and keyboard, persistence across
+       navigation, 390px EN/AR menu geometry and Lighthouse 1.00/1.00/1.00 on
+       all ten pages. No commit, push or deploy was performed.
+
+[x] 14. Final image QA and verified release (2026-11-29).
+     - Audited all 30 unique image files and all 219 image placements across
+       the 30 page/language combinations: 0 broken images, 0 bad alt
+       translations, 0 duplicate file hashes, 0 console errors.
+     - Upgraded the main Bab Lamrissa hero to 1920x1440, the medina panorama
+       to 1920x1280 and the Salé-from-Oudayas image to 1920x1240 using
+       Wikimedia 1920px derivatives of the original files. No upscaling.
+       Corrected the Oulja declared dimensions and Open Graph dimensions.
+     - Verified all Commons sources, authors, licences and dates; kept recent
+       airport/tramonway/tower/Oulja photographs distinct from historical
+       imagery. No AI-generated documentary photographs were added.
+     - Desktop matrix 30/30 and simulated 390px mobile matrix 30/30 passed.
+       Galleries, lightbox keyboard controls, 840 internal links, OSM map
+       tiles, language dropdown, RTL/LTR and persistence all passed.
+     - Final generator run and static QA: 10/10 pages OK, 95/95 sources cited,
+       0 problems. Lighthouse 1.00/1.00/1.00 on all ten pages.
+     - Published from the clean sale-deploy clone to Amvn49/salethroughhistory
+       main; GitHub Pages URL: https://amvn49.github.io/salethroughhistory/.
+       radio100/ and raja-legacy/ were not touched.
+
 NOTES / DECISIONS
 -----------------
 - Existing eight pages and all verified content must be preserved.

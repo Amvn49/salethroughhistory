@@ -7,7 +7,7 @@ A responsive trilingual (English / French / Arabic) static documentary website a
 - `index.html` — Home: hero, opening story, Bab Lamrissa / Mohammed VI Tower pairing, tower gallery, airport gateway, Oulja pottery district, path chooser, about, sources and credits
 - `history.html`, `timeline.html`, `monuments.html`, `culture.html`, `modern.html`, `sports.html`, `personalities.html`, `archive.html`, `guide.html` — nine topic pages; each has its own title, description, canonical URL and JSON-LD
 - `assets/css/style.css` — cinematic responsive styling, Arabic RTL support, French typography, print styles, animations and shared page-navigation components
-- `assets/js/main.js` — three-language switcher with screen-reader announcement, mobile menu, static site finder, searchable/filterable media archive, local favourites, reveal animations and gallery lightbox
+- `assets/js/main.js` — three-language dropdown with screen-reader announcement, mobile menu, static site finder, searchable/filterable media archive, local favourites, reveal animations and gallery lightbox
 - `assets/js/search-index.json` — small static index for the site finder; no external search service
 - `assets/images/` — locally stored, source-verified Wikimedia Commons photographs; captions state the exact place (Salé, the Rabat–Salé network or Rabat)
 - `sitemap.xml` — ten-URL sitemap for the canonical GitHub Pages address
@@ -59,7 +59,7 @@ Detailed content includes:
 - The archive search accepts Arabic, French and English terms. It ignores case, many accents and common Arabic alef/ta-marbuta variants. Every term must match somewhere in the record.
 - Filters are Gates & walls, Religious, River & coast, Daily life, Favourites and All. The screen-reader live region reports the number of visible records.
 - Favourites are stored only in `localStorage` on the visitor's own browser. Nothing is uploaded and no account is created. If storage is blocked, favourites still work for the current page view.
-- The language button cycles English → French → Arabic → English and announces the change in a polite live region.
+- The header and footer language buttons open a dropdown listing العربية, English and Français. The current language is shown on the button; selecting another option translates the page immediately, marks the chosen option, announces the change in a polite live region and saves it for later pages.
 - Print styles hide navigation and interactive controls and produce a readable two-column handout; map tiles, gallery images and the lightbox are not printed.
 
 ## Preview locally

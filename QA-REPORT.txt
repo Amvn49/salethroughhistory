@@ -100,6 +100,33 @@ Local server: http://localhost:8123/ (HTTP 200).
 - Lighthouse: accessibility 1.00, best practices 1.00, SEO 1.00 and no
   failures on all 10 pages.
 
+LANGUAGE DROPDOWN (LOCAL CHANGE, NOT PUBLISHED)
+------------------------------------------------
+- The cycling language button was replaced in the canonical header and in the
+  generator-built footer with an accessible dropdown. The closed button shows
+  the current language; the open menu lists العربية, English and Français in
+  that order, with the current option marked.
+- Browser interaction passed for all three options: each click opened the
+  menu, applied the chosen language immediately, updated `html lang`/`dir`,
+  title and body copy, updated both header and footer labels, checked the
+  matching option, saved the choice, and announced it in the live region.
+- Language persisted across a real navigation from Home to Culture. The footer
+  dropdown also worked and stayed in sync with the header; opening one closed
+  the other.
+- Keyboard support passed: ArrowDown opened and focused the selected option,
+  ArrowDown/ArrowUp moved between options, Enter selected, Escape closed and
+  returned focus to the trigger, and a click outside closed the menu.
+- Static check after regeneration: 10/10 pages OK, 95/95 sources cited,
+  0 problems.
+- Browser matrix: 30/30 page/language combinations passed with correct labels,
+  RTL/LTR, option order and selection, 0 console errors, 0 broken images and
+  no horizontal overflow.
+- Simulated 390px layouts passed in EN and AR: the open menu stayed inside the
+  viewport and the body did not overflow in LTR or RTL.
+- Lighthouse: accessibility 1.00, best practices 1.00, SEO 1.00 and no
+  failures on all 10 pages.
+- No commit, push or deployment was made for this dropdown change.
+
 SOURCE AND IMAGE VERIFICATION
 -----------------------------
 - Official websites rechecked in the browser on 2026-11-29: tram-way.ma,
@@ -221,3 +248,47 @@ NOT IMPLEMENTED (BY DESIGN / PENDING APPROVAL)
   clone, and GitHub Pages publication was verified. The local working root
   still has no .git directory. Only Salé site files were published; radio100/
   and raja-legacy/ were not modified.
+
+FINAL IMAGE AND RELEASE QA (2026-11-29)
+---------------------------------------
+- Image inventory: 30 unique local JPEGs. All 30 decoded; all 30 map to
+  Wikimedia Commons file pages with an author, licence and dated source.
+  Licences are CC BY, CC BY-SA or CC0. Credits are present in the gallery,
+  figure, hero and source-list markup; all three language alt texts match the
+  rendered language. No AI-generated photograph was used.
+- Duplicate check: 0 duplicate SHA-256 file hashes. Perceptual hashes were also
+  compared; no duplicate photograph pairs were found.
+- Sharpness check: Laplacian variance measured on all 30 files. No file failed
+  as an out-of-focus duplicate; the lowest values belong to intentionally
+  smooth sky/coast scenes and remain sharp at their displayed size.
+- Quality upgrades made from Wikimedia's own 1920px derivatives of the original
+  files, not by upscaling: hero-bab-lamrissa.jpg 1600x1200 to 1920x1440
+  (original 4032x3024), medina-panorama.jpg 1600x1067 to 1920x1280 (original
+  4032x2687), and sale-from-oudayas.jpg 1600x1033 to 1920x1240 (original
+  4208x2717). The Oulja photo was already 1920x1440; its declared width/height
+  attributes were corrected to match. Open Graph image dimensions now say
+  1920x1440.
+- Recent-subject check: airport (2026-01-08 and 2026-11-02), tram (2026),
+  Kasbah of Gnaouas (2026), Mohammed VI Tower (2023–2025) and temporary Oulja
+  (2025) photographs use dated, place-matched Commons sources. Older images are
+  used only for historical or timeless subjects, and airport copy still does
+  not claim the new terminal is open.
+- Desktop browser matrix: 30/30 page/language combinations passed; 219 image
+  placements were decoded with 0 broken, 0 missing alt translations and 0
+  horizontal overflow. Console errors: 0.
+- Mobile simulation at 390px: 30/30 page/language combinations passed. The
+  only wider image is the hero, which is intentionally object-fit: cover inside
+  an overflow-hidden container; no document overflow. Language menu fits the
+  viewport in LTR and RTL. Console errors: 0.
+- Galleries and lightbox: all gallery thumbnails decoded; the lightbox loaded
+  the correct full image, caption, credit and controls in EN/FR/AR; ArrowRight
+  and Escape passed.
+- Links and embeds: 840 internal page/anchor links checked with 0 problems.
+  The OpenStreetMap iframe returned 200 and its map tiles returned 200.
+- Final production build: canonical generator rerun for all ten pages; static
+  QA 10/10 pages OK, 95 defined / 95 cited / 0 uncited, 0 problems.
+- Lighthouse: accessibility 1.00, best practices 1.00, SEO 1.00 and 0 failures
+  on all ten pages.
+- Screenshots were captured for the earlier passes but not visually inspected
+  by the model; final verification used decoded pixels, source metadata,
+  rendered geometry, links, console output and Lighthouse.
